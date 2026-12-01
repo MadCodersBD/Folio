@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@import "highlight.js/styles/github-dark.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  }
+}
+
+/* Editorial Markdown typography */
+.folio-prose {
+  color: #18181b;
+  font-size: 15.5px;
+  line-height: 1.72;
+}
+
+.dark .folio-prose {
+  color: #e4e4e7;
+}
+
+.folio-prose h1,
+.folio-prose h2,
+.folio-prose h3,
+.folio-prose h4,
+.folio-prose h5,
+.folio-prose h6 {
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  margin-top: 1.65em;
+  margin-bottom: 0.6em;
+  scroll-margin-top: 20px;
+}
+
+.folio-prose h1 {
+  font-size: 1.95em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid #e4e4e7;
+}
+
+.dark .folio-prose h1 {
+  border-bottom-color: #27272a;
+}
+
+.folio-prose h2 {
+  font-size: 1.45em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid #f4f4f5;
+}
+
+.dark .folio-prose h2 {
+  border-bottom-color: #27272a;
+}
+
+.folio-prose h3 { font-size: 1.2em; }
+.folio-prose h4 { font-size: 1.05em; }
+
+.folio-prose p,
+.folio-prose ul,
+.folio-prose ol,
+.folio-prose blockquote,
+.folio-prose table,
+.folio-prose pre {
+  margin-top: 0;
+  margin-bottom: 1.05em;
+}
+
+.folio-prose ul {
+  list-style: disc;
+  padding-left: 1.55em;
+}
+
+.folio-prose ol {
+  list-style: decimal;
+  padding-left: 1.55em;
+}
+
+.folio-prose li + li {
+  margin-top: 0.25em;
+}
+
+.folio-prose a {
+  color: #4f46e5;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dark .folio-prose a {
+  color: #818cf8;
+}
+
+.folio-prose blockquote {
+  border-left: 3px solid #6366f1;
+  padding: 0.25em 0 0.25em 1em;
+  color: #52525b;
+  background: rgba(99, 102, 241, 0.04);
+  border-radius: 0 6px 6px 0;
+}
+
+.dark .folio-prose blockquote {
+  color: #a1a1aa;
+  background: rgba(99, 102, 241, 0.08);
+}
+
+.folio-prose :not(pre) > code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  padding: 0.15em 0.38em;
+  border-radius: 5px;
+  background: #f4f4f5;
+  color: #18181b;
+}
+
+.dark .folio-prose :not(pre) > code {
+  background: #27272a;
+  color: #e4e4e7;
+}
+
+.folio-prose pre {
+  position: relative;
+  border-radius: 10px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #1e293b;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.folio-prose pre code {
+  background: transparent;
+  padding: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.folio-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+
+.folio-prose th,
+.folio-prose td {
+  border: 1px solid #e4e4e7;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.dark .folio-prose th,
+.dark .folio-prose td {
+  border-color: #27272a;
+}
+
+.folio-prose th {
+  background: #fafafa;
+  font-weight: 600;
+}
+
+.dark .folio-prose th {
+  background: #18181b;
+}
+
+.folio-prose img {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid #e4e4e7;
+}
+
+.dark .folio-prose img {
+  border-color: #27272a;
+}
+
+.folio-prose hr {
+  border: 0;
+  border-top: 1px solid #e4e4e7;
+  margin: 1.8em 0;
+}
+
+.dark .folio-prose hr {
+  border-top-color: #27272a;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-full {
+    overflow: visible !important;
+    height: auto !important;
+    max-width: none !important;
+  }
+}
