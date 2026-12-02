@@ -10,13 +10,13 @@
 - [x] Windows (`HKCU` Registry + NSIS hooks) & Linux (`.desktop` + `shared-mime-info` + `xdg-mime`) integration
 - [x] Automated unit tests (Rust & Vitest) + repository documentation
 
-## Phase 2 — Extended Formats (Planned Next)
+## Phase 2 — Extended Formats (Implemented)
 
-1. **Mailbox Archives (`.mbox`)**
-   - Streaming `From ` envelope indexer in Rust (`src-tauri/src/formats/mbox.rs`) storing byte offsets rather than loading entire archives into memory.
-   - Lazy `read_mbox_message` IPC command delegating individual messages to `EmlHandler` and rendering inside a split-pane `MboxViewer` that reuses `EmailViewer`.
+1. **Mailbox Archives (`.mbox`, `.mbx`)**
+   - [x] Streaming `From ` envelope indexer in Rust (`src-tauri/src/formats/mbox.rs`) storing byte offsets rather than loading entire archives into memory.
+   - [x] Lazy `read_mbox_message` IPC command delegating individual messages to `EmlHandler` (`parse_mail_message`) and rendering inside a split-pane `MboxViewer` that reuses `EmailViewer`.
 2. **Structured Data (`.json`, `.yaml`, `.yml`, `.xml`, `.csv`, `.tsv`)**
-   - Collapsible interactive tree view + syntax-highlighted raw view for JSON/YAML/XML.
-   - Virtualized sortable/filterable data table for CSV/TSV (`@tanstack/react-virtual`).
+   - [x] Collapsible interactive tree view + syntax-highlighted raw view for JSON/YAML/XML (`src-tauri/src/formats/structured.rs`, `src/lib/structuredData.ts`, `src/viewers/StructuredDataViewer.tsx`).
+   - [x] Virtualized sortable/filterable data table for CSV/TSV (`@tanstack/react-virtual`) with RFC 4180 parsing and `;`-delimiter fallback.
 3. **Plain Text & Logs (`.txt`, `.log`)**
-   - Virtualized line-numbered viewer with word-wrap toggle, large-file chunking, log-level badge highlighting (`ERROR`/`WARN`/`INFO`/`DEBUG`), and fast regex/substring filter bar.
+   - [x] Virtualized line-numbered viewer (`src-tauri/src/formats/plaintext.rs`, `src/viewers/PlainTextViewer.tsx`) with word-wrap toggle, large-file chunking (`read_text_chunk`, `filter_text_file`), log-level badge highlighting (`ERROR`/`WARN`/`INFO`/`DEBUG`), and fast regex/substring filter bar.

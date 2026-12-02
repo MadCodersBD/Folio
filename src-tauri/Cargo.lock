@@ -1008,6 +1008,7 @@ dependencies = [
  "mime_guess",
  "msg_parser",
  "notify",
+ "regex",
  "serde",
  "serde_json",
  "tauri",

@@ -1,4 +1,4 @@
-import { FileText, FolderOpen, Mail, MonitorCog, Trash2 } from "lucide-react";
+import { Braces, FileSpreadsheet, FileText, FolderOpen, Mail, MonitorCog, ScrollText, Trash2 } from "lucide-react";
 
 interface WelcomeScreenProps {
   recentFiles: string[];
@@ -31,8 +31,8 @@ export function WelcomeScreen({
           <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
             Folio
           </h1>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-md mx-auto">
-            Fast native reader for Markdown documents, RFC 5322 emails (<code className="font-mono">.eml</code>), and Microsoft Outlook messages (<code className="font-mono">.msg</code>).
+          <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-lg mx-auto">
+            Fast native reader for Markdown, emails &amp; archives (<code className="font-mono">.eml</code>, <code className="font-mono">.msg</code>, <code className="font-mono">.mbox</code>), structured data (<code className="font-mono">.json</code>, <code className="font-mono">.yaml</code>, <code className="font-mono">.xml</code>, <code className="font-mono">.csv</code>, <code className="font-mono">.tsv</code>), and logs/text (<code className="font-mono">.txt</code>, <code className="font-mono">.log</code>).
           </p>
         </div>
 
@@ -41,10 +41,13 @@ export function WelcomeScreen({
           <div className="flex items-center justify-center gap-3 text-zinc-400 dark:text-zinc-500">
             <FileText className="w-6 h-6 text-indigo-500" />
             <Mail className="w-6 h-6 text-amber-500" />
+            <Braces className="w-6 h-6 text-teal-500" />
+            <FileSpreadsheet className="w-6 h-6 text-emerald-500" />
+            <ScrollText className="w-6 h-6 text-slate-500" />
           </div>
           <div>
             <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
-              Drop <span className="font-mono">.md</span>, <span className="font-mono">.eml</span>, or <span className="font-mono">.msg</span> files anywhere here
+              Drop Markdown, Email/MBOX, JSON/YAML/XML, CSV/TSV, or TXT/LOG files anywhere here
             </p>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
               Or open files directly from your computer (`Ctrl+O`)

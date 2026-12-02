@@ -46,6 +46,55 @@
         "description": "Microsoft Outlook Email Message",
         "mimeType": "application/vnd.ms-outlook",
         "role": "Viewer"
+      },
+      {
+        "ext": ["mbox", "mbx"],
+        "name": "Mailbox Archive",
+        "description": "UNIX MBOX Email Archive",
+        "mimeType": "application/mbox",
+        "role": "Viewer"
+      },
+      {
+        "ext": ["json"],
+        "name": "JSON Document",
+        "description": "JSON Structured Data",
+        "mimeType": "application/json",
+        "role": "Viewer"
+      },
+      {
+        "ext": ["yaml", "yml"],
+        "name": "YAML Document",
+        "description": "YAML Structured Data",
+        "mimeType": "application/x-yaml",
+        "role": "Viewer"
+      },
+      {
+        "ext": ["xml"],
+        "name": "XML Document",
+        "description": "XML Document",
+        "mimeType": "application/xml",
+        "role": "Viewer"
+      },
+      {
+        "ext": ["csv"],
+        "name": "CSV Spreadsheet",
+        "description": "Comma-Separated Values Table",
+        "mimeType": "text/csv",
+        "role": "Viewer"
+      },
+      {
+        "ext": ["tsv"],
+        "name": "TSV Spreadsheet",
+        "description": "Tab-Separated Values Table",
+        "mimeType": "text/tab-separated-values",
+        "role": "Viewer"
+      },
+      {
+        "ext": ["txt", "log"],
+        "name": "Plain Text & Log",
+        "description": "Plain Text or Log File",
+        "mimeType": "text/plain",
+        "role": "Viewer"
       }
     ],
     "windows": {

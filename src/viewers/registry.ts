@@ -3,6 +3,9 @@ import type { ParsedDocument } from "../types/document";
 import { MarkdownViewer } from "./MarkdownViewer";
 import { EmailViewer } from "./EmailViewer";
 import { ImagePreviewViewer } from "./ImagePreviewViewer";
+import { MboxViewer } from "./MboxViewer";
+import { StructuredDataViewer } from "./StructuredDataViewer";
+import { PlainTextViewer } from "./PlainTextViewer";
 
 export interface ViewerProps<T extends ParsedDocument = ParsedDocument> {
   document: T;
@@ -22,7 +25,6 @@ export interface ViewerRegistration {
 
 /**
  * Frontend Viewer Registry.
- * Phase 2 will register `mailbox`, `structured_data`, and `plain_text` here.
  */
 export const VIEWER_REGISTRY: Record<ParsedDocument["kind"], ViewerRegistration> = {
   markdown: {
@@ -41,6 +43,32 @@ export const VIEWER_REGISTRY: Record<ParsedDocument["kind"], ViewerRegistration>
     badgeClass:
       "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/60",
     component: EmailViewer,
+  },
+  mailbox: {
+    kind: "mailbox",
+    label: "Mailbox Archive",
+    badgeText: () => "MBOX",
+    badgeClass:
+      "bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-950/60 dark:text-orange-300 dark:border-orange-800/60",
+    component: MboxViewer,
+  },
+  structured_data: {
+    kind: "structured_data",
+    label: "Structured Data",
+    badgeText: (doc) =>
+      doc.kind === "structured_data" ? doc.format.toUpperCase() : "DATA",
+    badgeClass:
+      "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800/60",
+    component: StructuredDataViewer,
+  },
+  plain_text: {
+    kind: "plain_text",
+    label: "Plain Text",
+    badgeText: (doc) =>
+      doc.kind === "plain_text" && doc.is_log ? "LOG" : "TXT",
+    badgeClass:
+      "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800/70 dark:text-slate-300 dark:border-slate-700",
+    component: PlainTextViewer,
   },
   image_preview: {
     kind: "image_preview",

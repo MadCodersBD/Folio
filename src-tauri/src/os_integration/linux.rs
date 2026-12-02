@@ -99,7 +99,7 @@ pub fn register(extensions: &[String]) -> Result<(), String> {
         "[Desktop Entry]\n\
         Type=Application\n\
         Name=Folio\n\
-        Comment=Fast native viewer for Markdown, EML, and Outlook MSG files\n\
+        Comment=Fast native viewer for Markdown, Email/MBOX, Structured Data, and Plain Text/Logs\n\
         Exec=\"{exe_path}\" %F\n\
         Terminal=false\n\
         Categories=Utility;Office;Viewer;\n\

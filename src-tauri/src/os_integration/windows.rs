@@ -120,7 +120,7 @@ pub fn register(extensions: &[String]) -> Result<(), String> {
     cap_key
         .set_value(
             "ApplicationDescription",
-            &"Fast native viewer for Markdown, EML, and Outlook MSG files",
+            &"Fast native viewer for Markdown, Email/MBOX, Structured Data, and Plain Text/Logs",
         )
         .map_err(|e| e.to_string())?;
 

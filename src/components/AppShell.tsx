@@ -181,6 +181,27 @@ export function AppShell() {
             {activeTab.document.kind === "markdown" && (
               <span>{activeTab.document.encoding}</span>
             )}
+            {activeTab.document.kind === "mailbox" && (
+              <span>{activeTab.document.total_messages.toLocaleString()} messages</span>
+            )}
+            {activeTab.document.kind === "structured_data" && (
+              <>
+                {activeTab.document.table && (
+                  <span>
+                    {activeTab.document.table.total_rows.toLocaleString()} rows ×{" "}
+                    {activeTab.document.table.total_columns} cols
+                  </span>
+                )}
+                <span>{activeTab.document.encoding}</span>
+              </>
+            )}
+            {activeTab.document.kind === "plain_text" && (
+              <>
+                <span>{activeTab.document.total_lines.toLocaleString()} lines</span>
+                {activeTab.document.is_chunked && <span>Chunked</span>}
+                <span>{activeTab.document.encoding}</span>
+              </>
+            )}
             <div className="flex items-center gap-1">
               <button
                 type="button"

@@ -70,9 +70,86 @@ export interface ImagePreviewDocument {
   data_uri: string;
 }
 
+export interface MboxMessageSummary {
+  index: number;
+  subject: string;
+  from: string;
+  to: string;
+  date: string | null;
+  size: number;
+  has_attachments: boolean;
+}
+
+export interface MailboxDocument {
+  kind: "mailbox";
+  archive_id: string;
+  total_messages: number;
+  total_bytes: number;
+  messages: MboxMessageSummary[];
+}
+
+export type StructuredFormat = "json" | "yaml" | "xml" | "csv" | "tsv";
+
+export interface TabularData {
+  delimiter: string;
+  headers: string[];
+  rows: string[][];
+  total_rows: number;
+  total_columns: number;
+}
+
+export interface StructuredDataDocument {
+  kind: "structured_data";
+  format: StructuredFormat;
+  raw: string;
+  encoding: string;
+  line_count: number;
+  parse_error: string | null;
+  table: TabularData | null;
+  pretty_raw: string | null;
+}
+
+export interface LogLevelCounts {
+  error: number;
+  warn: number;
+  info: number;
+  debug: number;
+}
+
+export interface PlainTextDocument {
+  kind: "plain_text";
+  file_id: string | null;
+  is_log: boolean;
+  encoding: string;
+  total_lines: number;
+  is_chunked: boolean;
+  chunk_size: number;
+  lines: string[];
+  log_counts: LogLevelCounts;
+}
+
+export interface TextChunkResponse {
+  start_line: number;
+  lines: string[];
+}
+
+export interface FilteredTextLine {
+  line_number: number;
+  text: string;
+}
+
+export interface FilteredTextResponse {
+  total_matches: number;
+  truncated: boolean;
+  matches: FilteredTextLine[];
+}
+
 export type ParsedDocument =
   | MarkdownDocument
   | EmailDocument
+  | MailboxDocument
+  | StructuredDataDocument
+  | PlainTextDocument
   | ImagePreviewDocument;
 
 export interface OpenedFileResponse {
@@ -81,7 +158,12 @@ export interface OpenedFileResponse {
   file_size: number;
   modified_ms: number | null;
   format_id: string;
-  document: MarkdownDocument | EmailDocument;
+  document:
+    | MarkdownDocument
+    | EmailDocument
+    | MailboxDocument
+    | StructuredDataDocument
+    | PlainTextDocument;
 }
 
 export type AttachmentPreviewResponse =

@@ -11,14 +11,17 @@ flowchart TD
         Cmds["IPC Commands (commands.rs)"]
         Reg["FormatRegistry (formats/mod.rs)"]
         MD["MarkdownHandler"]
+        MBOX["MboxHandler (streaming index)"]
         EML["EmlHandler (mail-parser)"]
         MSG["MsgHandler (msg_parser)"]
+        DATA["StructuredDataHandler"]
+        TXT["PlainTextHandler (chunked)"]
         OSInt["os_integration (windows.rs / linux.rs)"]
         Watch["File Watcher (notify)"]
     end
 
     Cmds --> Reg
-    Reg --> MD & EML & MSG
+    Reg --> MD & MBOX & EML & MSG & DATA & TXT
     Cmds --> OSInt
 
     RustCore <-->|"JSON DTOs"| Frontend
@@ -28,11 +31,14 @@ flowchart TD
         VReg["VIEWER_REGISTRY"]
         VMD["MarkdownViewer"]
         VEmail["EmailViewer"]
+        VMbox["MboxViewer"]
+        VData["StructuredDataViewer"]
+        VTxt["PlainTextViewer"]
         OSSet["OsIntegrationModal"]
     end
 
     Tabs --> VReg
-    VReg --> VMD & VEmail
+    VReg --> VMD & VEmail & VMbox & VData & VTxt
 ```
 
 ## Extensible Format Registry
@@ -56,11 +62,11 @@ pub trait FormatHandler: Send + Sync {
 }
 ```
 
-`FormatRegistry::parse_bytes` first matches by lowercase file extension and falls back to `sniff()` (e.g., OLE2 magic bytes for `.msg`, RFC 5322 header signatures for `.eml`) when a file lacks an extension.
+`FormatRegistry::parse_file` first matches by lowercase file extension to stream or index large files directly (`MboxHandler`, `PlainTextHandler`), and falls back to `sniff()` on the leading bytes (MBOX `From ` envelope, OLE2 magic bytes for `.msg`, RFC 5322 header signatures for `.eml`, JSON/XML sniffing) when a file lacks an extension.
 
 ### Frontend (`src/viewers/registry.ts`)
 
-`VIEWER_REGISTRY` maps `ParsedDocument["kind"]` to its React viewer component, tab badge label, and styling. Adding a new format (such as `.mbox` or `.json` in Phase 2) requires:
+`VIEWER_REGISTRY` maps `ParsedDocument["kind"]` to its React viewer component, tab badge label, and styling. Adding a new format requires:
 1. Adding a `FormatHandler` implementation and `ParsedDocument` variant in `src-tauri/src/formats/`.
 2. Adding the corresponding TypeScript interface in `src/types/document.ts`.
 3. Registering the viewer component in `src/viewers/registry.ts`.

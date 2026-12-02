@@ -31,8 +31,8 @@ Folio uses standard FreeDesktop specifications under `$XDG_DATA_HOME` (defaultin
 
 - **Desktop Entry**: `~/.local/share/applications/folio.desktop`
   - `Exec="<exe_path>" %F`
-  - `MimeType=text/markdown;message/rfc822;application/vnd.ms-outlook;`
+  - `MimeType=text/markdown;message/rfc822;application/vnd.ms-outlook;application/mbox;application/json;application/x-yaml;application/xml;text/csv;text/tab-separated-values;text/plain;`
 - **MIME Definition**: `~/.local/share/mime/packages/folio-mime.xml`
-  - Declares globs for `*.md`, `*.markdown`, `*.mdown`, `*.mkd`, `*.eml`, and `*.msg` (including OLE2 magic bytes `\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1` for `.msg`).
+  - Declares globs for `*.md`, `*.markdown`, `*.mdown`, `*.mkd`, `*.eml`, `*.msg` (including OLE2 magic bytes `\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1`), `*.mbox`, `*.mbx`, `*.json`, `*.yaml`, `*.yml`, `*.xml`, `*.csv`, `*.tsv`, `*.txt`, and `*.log`.
 - Refreshes databases via `update-mime-database` and `update-desktop-database`.
 - Setting defaults directly uses `xdg-mime default folio.desktop <mime-type>`, and status checks query `xdg-mime query default <mime-type>`.
