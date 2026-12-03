@@ -18,4 +18,35 @@
     </magic>
     <glob pattern="*.msg"/>
   </mime-type>
+  <mime-type type="application/mbox">
+    <comment>Mailbox archive</comment>
+    <glob pattern="*.mbox"/>
+    <glob pattern="*.mbx"/>
+  </mime-type>
+  <mime-type type="application/json">
+    <comment>JSON document</comment>
+    <glob pattern="*.json"/>
+  </mime-type>
+  <mime-type type="application/x-yaml">
+    <comment>YAML document</comment>
+    <glob pattern="*.yaml"/>
+    <glob pattern="*.yml"/>
+  </mime-type>
+  <mime-type type="application/xml">
+    <comment>XML document</comment>
+    <glob pattern="*.xml"/>
+  </mime-type>
+  <mime-type type="text/csv">
+    <comment>CSV spreadsheet</comment>
+    <glob pattern="*.csv"/>
+  </mime-type>
+  <mime-type type="text/tab-separated-values">
+    <comment>TSV spreadsheet</comment>
+    <glob pattern="*.tsv"/>
+  </mime-type>
+  <mime-type type="text/plain">
+    <comment>Plain text and log file</comment>
+    <glob pattern="*.txt"/>
+    <glob pattern="*.log"/>
+  </mime-type>
 </mime-info>

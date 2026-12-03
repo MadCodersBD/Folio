@@ -11,11 +11,14 @@ use serde::Serialize;
 use tauri::{AppHandle, Emitter, State, WebviewUrl, WebviewWindowBuilder};
 use tauri_plugin_opener::OpenerExt;
 
+use crate::formats::mbox::{self, MboxArchiveIndex};
+use crate::formats::plaintext::{self, FilteredTextResponse, TextChunkResponse, TextFileIndex};
 use crate::formats::{CachedAttachment, FormatRegistry, ParseContext, ParsedDocument};
 use crate::os_integration::{self, OsIntegrationStatus};
 
 const MAX_LOCAL_ASSET_BYTES: u64 = 25 * 1024 * 1024;
 const MAX_CACHED_ATTACHMENTS: usize = 512;
+const MAX_CACHED_INDEXES: usize = 32;
 
 static WINDOW_COUNTER: AtomicUsize = AtomicUsize::new(1);
 
@@ -23,6 +26,10 @@ pub struct AppState {
     pub pending_files: Mutex<Vec<String>>,
     pub attachment_cache: Mutex<HashMap<String, CachedAttachment>>,
     pub attachment_order: Mutex<Vec<String>>,
+    pub mbox_indexes: Mutex<HashMap<String, MboxArchiveIndex>>,
+    pub mbox_order: Mutex<Vec<String>>,
+    pub text_indexes: Mutex<HashMap<String, TextFileIndex>>,
+    pub text_order: Mutex<Vec<String>>,
     pub watched_paths: Mutex<HashMap<String, RecommendedWatcher>>,
     pub registry: FormatRegistry,
 }
@@ -33,6 +40,10 @@ impl AppState {
             pending_files: Mutex::new(initial_files),
             attachment_cache: Mutex::new(HashMap::new()),
             attachment_order: Mutex::new(Vec::new()),
+            mbox_indexes: Mutex::new(HashMap::new()),
+            mbox_order: Mutex::new(Vec::new()),
+            text_indexes: Mutex::new(HashMap::new()),
+            text_order: Mutex::new(Vec::new()),
             watched_paths: Mutex::new(HashMap::new()),
             registry: FormatRegistry::with_defaults(),
         }
@@ -49,6 +60,34 @@ impl AppState {
             cache.insert(id, att);
         }
         while order.len() > MAX_CACHED_ATTACHMENTS {
+            let oldest = order.remove(0);
+            cache.remove(&oldest);
+        }
+    }
+
+    fn store_mbox_index(&self, entry: Option<(String, MboxArchiveIndex)>) {
+        let Some((id, index)) = entry else {
+            return;
+        };
+        let mut cache = self.mbox_indexes.lock().unwrap();
+        let mut order = self.mbox_order.lock().unwrap();
+        order.push(id.clone());
+        cache.insert(id, index);
+        while order.len() > MAX_CACHED_INDEXES {
+            let oldest = order.remove(0);
+            cache.remove(&oldest);
+        }
+    }
+
+    fn store_text_index(&self, entry: Option<(String, TextFileIndex)>) {
+        let Some((id, index)) = entry else {
+            return;
+        };
+        let mut cache = self.text_indexes.lock().unwrap();
+        let mut order = self.text_order.lock().unwrap();
+        order.push(id.clone());
+        cache.insert(id, index);
+        while order.len() > MAX_CACHED_INDEXES {
             let oldest = order.remove(0);
             cache.remove(&oldest);
         }
@@ -92,9 +131,6 @@ pub fn open_file(path: String, state: State<'_, AppState>) -> Result<OpenedFileR
         return Err(format!("'{}' is a directory, not a file", path_buf.display()));
     }
 
-    let bytes = fs::read(&path_buf)
-        .map_err(|e| format!("Could not read '{}': {e}", path_buf.display()))?;
-
     let modified_ms = metadata
         .modified()
         .ok()
@@ -104,10 +140,12 @@ pub fn open_file(path: String, state: State<'_, AppState>) -> Result<OpenedFileR
     let mut ctx = ParseContext::new(Some(&path_buf));
     let (format_id, document) = state
         .registry
-        .parse_bytes(Some(&path_buf), &bytes, &mut ctx)
+        .parse_file(&path_buf, &mut ctx)
         .map_err(|e| e.to_string())?;
 
     state.store_attachments(ctx.registered_attachments);
+    state.store_mbox_index(ctx.registered_mbox_index);
+    state.store_text_index(ctx.registered_text_index);
 
     let title = path_buf
         .file_name()
@@ -232,6 +270,8 @@ pub fn open_attachment_in_tab(
         .map_err(|e| e.to_string())?;
 
     state.store_attachments(ctx.registered_attachments);
+    state.store_mbox_index(ctx.registered_mbox_index);
+    state.store_text_index(ctx.registered_text_index);
 
     Ok(AttachmentPreviewResponse::Document {
         response: OpenedFileResponse {
@@ -243,6 +283,72 @@ pub fn open_attachment_in_tab(
             document,
         },
     })
+}
+
+#[tauri::command]
+pub fn read_mbox_message(
+    archive_id: String,
+    message_index: usize,
+    state: State<'_, AppState>,
+) -> Result<ParsedDocument, String> {
+    let index = {
+        let cache = state.mbox_indexes.lock().unwrap();
+        cache
+            .get(&archive_id)
+            .cloned()
+            .ok_or_else(|| "Mailbox index is no longer cached; please reopen the .mbox file".to_string())?
+    };
+
+    let mut ctx = ParseContext::new(None);
+    let email = mbox::read_message(&index, message_index, &mut ctx).map_err(|e| e.to_string())?;
+    state.store_attachments(ctx.registered_attachments);
+    Ok(ParsedDocument::Email(email))
+}
+
+#[tauri::command]
+pub fn read_text_chunk(
+    file_id: String,
+    start_line: usize,
+    line_count: usize,
+    state: State<'_, AppState>,
+) -> Result<TextChunkResponse, String> {
+    let index = {
+        let cache = state.text_indexes.lock().unwrap();
+        cache
+            .get(&file_id)
+            .cloned()
+            .ok_or_else(|| "Text file index is no longer cached; please reopen the file".to_string())?
+    };
+
+    plaintext::read_chunk(&index, start_line, line_count)
+}
+
+#[tauri::command]
+pub fn filter_text_file(
+    file_id: String,
+    query: String,
+    is_regex: bool,
+    case_sensitive: bool,
+    levels: Vec<String>,
+    max_matches: Option<usize>,
+    state: State<'_, AppState>,
+) -> Result<FilteredTextResponse, String> {
+    let index = {
+        let cache = state.text_indexes.lock().unwrap();
+        cache
+            .get(&file_id)
+            .cloned()
+            .ok_or_else(|| "Text file index is no longer cached; please reopen the file".to_string())?
+    };
+
+    plaintext::filter_file(
+        &index,
+        &query,
+        is_regex,
+        case_sensitive,
+        &levels,
+        max_matches.unwrap_or(5000),
+    )
 }
 
 #[tauri::command]

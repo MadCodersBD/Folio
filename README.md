@@ -4,7 +4,7 @@
 
 Designed as a clean, multi-tab, single-instance reader, Folio lets you open and inspect documents and email files directly from Windows Explorer or Linux file managers—and register cleanly in **Open With** menus and **Default Apps** settings.
 
-## Features (Phase 1)
+## Features
 
 - **Markdown (`.md`, `.markdown`, `.mdown`, `.mkd`)**
   - GitHub Flavored Markdown (tables, task lists, strikethrough, autolinks)
@@ -12,11 +12,20 @@ Designed as a clean, multi-tab, single-instance reader, Folio lets you open and 
   - Collapsible YAML frontmatter inspector and Table of Contents sidebar
   - Local relative image rendering (strictly sandboxed to the document's directory)
   - Raw source view, zoom, light/dark/system themes, and clean Print / PDF output
-- **Email Messages (`.eml` & Outlook `.msg`)**
+- **Email Messages & Archives (`.eml`, `.msg`, `.mbox`, `.mbx`)**
   - High-fidelity RFC 5322 `.eml` parsing (`mail-parser`) and OLE2/MAPI `.msg` parsing (`msg_parser`, including compressed RTF-to-HTML fallback)
+  - Streaming `.mbox` / `.mbx` byte-offset indexer with virtualized split-pane message list, sorting, filtering, and lazy per-message reading
   - Clean header cards with copyable recipient chips and expandable raw headers
   - Attachment bar with **Save**, **Save All**, and in-tab **Preview** for supported formats and images
   - **Privacy-first rendering**: DOMPurify sanitization + sandboxed `<iframe>` (no scripts) + remote tracking images blocked by default with per-message opt-in, while inline `cid:` images render offline
+- **Structured & Tabular Data (`.json`, `.yaml`, `.yml`, `.xml`, `.csv`, `.tsv`)**
+  - Virtualized collapsible tree inspector with search filtering, XML attribute chips, and copy path/value actions
+  - Syntax-highlighted raw source view (with JSON pretty/original toggle)
+  - Virtualized sortable and filterable data table for `.csv` (comma/semicolon auto-detection, RFC 4180 quoting) and `.tsv` with one-click cell copy and filtered CSV export
+- **Plain Text & Logs (`.txt`, `.log`)**
+  - Virtualized line-numbered viewer with word-wrap toggle and large-file streaming/chunking
+  - Log-level badge highlighting (`ERROR`, `WARN`, `INFO`, `DEBUG`) with level filter pills
+  - Fast substring and regular expression (`.*`) filter bar with match highlighting
 - **Native Desktop Workflow**
   - Multi-tab single-instance windowing (double-clicking new files opens tabs in the active window; `--new-window` supported)
   - Drag-and-drop, recent files, live disk-change detection, and keyboard shortcuts

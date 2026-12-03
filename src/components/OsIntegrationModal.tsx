@@ -135,6 +135,28 @@ export function OsIntegrationModal({ open, onClose }: OsIntegrationModalProps) {
           )}
 
           <div className="border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
+            {status && status.extensions.length > 0 && (
+              <div className="flex items-center justify-between px-3 py-2 bg-zinc-50/70 dark:bg-zinc-950/70 border-b border-zinc-200 dark:border-zinc-800 text-[11px] text-zinc-500 dark:text-zinc-400">
+                <span>{selectedExts.size} of {status.extensions.length} selected</span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedExts(new Set(status.extensions.map((e) => e.ext)))}
+                    className="text-indigo-600 dark:text-indigo-400 hover:underline font-medium cursor-pointer"
+                  >
+                    Select All
+                  </button>
+                  <span>·</span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedExts(new Set())}
+                    className="text-zinc-600 dark:text-zinc-400 hover:underline font-medium cursor-pointer"
+                  >
+                    Select None
+                  </button>
+                </div>
+              </div>
+            )}
             <table className="w-full text-xs">
               <thead className="bg-zinc-50 dark:bg-zinc-950 text-zinc-500 dark:text-zinc-400 border-b border-zinc-200 dark:border-zinc-800">
                 <tr>

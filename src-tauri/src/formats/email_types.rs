@@ -53,6 +53,15 @@ pub fn is_previewable_attachment(filename: &str, mime_type: &str) -> bool {
         || lower_mime == "message/rfc822"
         || lower_mime == "text/markdown"
         || lower_mime == "application/vnd.ms-outlook"
+        || lower_mime == "application/mbox"
+        || lower_mime == "application/json"
+        || lower_mime == "text/yaml"
+        || lower_mime == "application/x-yaml"
+        || lower_mime == "application/xml"
+        || lower_mime == "text/xml"
+        || lower_mime == "text/csv"
+        || lower_mime == "text/tab-separated-values"
+        || lower_mime == "text/plain"
     {
         return true;
     }
@@ -62,6 +71,16 @@ pub fn is_previewable_attachment(filename: &str, mime_type: &str) -> bool {
         || lower_name.ends_with(".markdown")
         || lower_name.ends_with(".eml")
         || lower_name.ends_with(".msg")
+        || lower_name.ends_with(".mbox")
+        || lower_name.ends_with(".mbx")
+        || lower_name.ends_with(".json")
+        || lower_name.ends_with(".yaml")
+        || lower_name.ends_with(".yml")
+        || lower_name.ends_with(".xml")
+        || lower_name.ends_with(".csv")
+        || lower_name.ends_with(".tsv")
+        || lower_name.ends_with(".txt")
+        || lower_name.ends_with(".log")
         || lower_name.ends_with(".png")
         || lower_name.ends_with(".jpg")
         || lower_name.ends_with(".jpeg")
